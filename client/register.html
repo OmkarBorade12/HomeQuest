@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Register - HomeQuest</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            background: #050505;
+            font-family: 'Inter', sans-serif;
+        }
+
+        #bg-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .register-card-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 950px;
+            height: 600px;
+            display: flex;
+            border-radius: 20px;
+            background: rgba(30, 20, 35, 0.4);
+            /* Purple tinted dark glass */
+            border: 1px solid rgba(188, 19, 254, 0.2);
+            /* Secondary color border */
+            backdrop-filter: blur(15px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+            transition: transform 0.1s;
+        }
+
+        .register-visual {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            border-top-left-radius: 20px;
+            border-bottom-left-radius: 20px;
+        }
+
+        .register-bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000&auto=format&fit=crop') center/cover;
+            filter: hue-rotate(40deg);
+            /* Shift towards purple */
+            animation: kenBurns 25s infinite alternate ease-in-out;
+        }
+
+        @keyframes kenBurns {
+            0% {
+                transform: scale(1) translateX(0);
+            }
+
+            100% {
+                transform: scale(1.2) translateX(-20px);
+            }
+        }
+
+        .visual-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(123, 44, 191, 0.2));
+            z-index: 2;
+        }
+
+        .visual-content {
+            position: absolute;
+            bottom: 3rem;
+            left: 3rem;
+            z-index: 3;
+            color: white;
+            transform: translateZ(20px);
+        }
+
+        .visual-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Outfit', sans-serif;
+            text-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .visual-content p {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 320px;
+            line-height: 1.5;
+        }
+
+        .register-form-side {
+            flex: 1.1;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.01);
+            border-top-right-radius: 20px;
+            border-bottom-right-radius: 20px;
+            transform: translateZ(30px);
+        }
+
+        h2.form-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #fff, var(--secondary-color));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Animated Inputs */
+        .input-box {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-box input,
+        .input-box select {
+            width: 100%;
+            padding: 10px 0;
+            font-size: 1rem;
+            color: #fff;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #555;
+            outline: none;
+            transition: 0.5s;
+        }
+
+        .input-box label {
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 10px 0;
+            font-size: 1rem;
+            color: #888;
+            pointer-events: none;
+            transition: 0.5s;
+        }
+
+        .input-box input:focus~label,
+        .input-box input:not(:placeholder-shown)~label,
+        .input-box select~label {
+            top: -20px;
+            left: 0;
+            color: var(--secondary-color);
+            font-size: 0.8rem;
+        }
+
+        .input-box input:focus,
+        .input-box select:focus {
+            border-bottom: 1px solid var(--secondary-color);
+        }
+
+        .glow-btn {
+            position: relative;
+            width: 100%;
+            padding: 15px;
+            background: var(--secondary-color);
+            color: #fff;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: 0.5s;
+            box-shadow: 0 0 10px var(--secondary-color);
+            margin-top: 1rem;
+        }
+
+        .glow-btn:hover {
+            box-shadow: 0 0 50px var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .back-link {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 20;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #fff;
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Home</a>
+
+    <div class="register-card-wrapper animate-slide-drop" id="tilt-card">
+        <div class="register-visual">
+            <div class="register-bg-img"></div>
+            <div class="visual-overlay"></div>
+            <div class="visual-content">
+                <h2>Join the Elite</h2>
+                <p>Unlock AI-driven insights and exclusive VR tours. Your future home is just one click away.</p>
+            </div>
+        </div>
+
+        <div class="register-form-side">
+            <form id="register-form">
+                <h2 class="form-title">Create Account</h2>
+                <div id="error-msg" style="color: #ff4d4d; margin-bottom: 1rem; font-size: 0.9rem;"></div>
+
+                <div class="input-box">
+                    <input type="text" id="name" placeholder=" " required>
+                    <label>Full Name</label>
+                </div>
+
+                <div class="input-box">
+                    <input type="email" id="email" placeholder=" " required>
+                    <label>Email Address</label>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" id="password" placeholder=" " required>
+                    <label>Password</label>
+                </div>
+
+                <div class="input-box">
+                    <select id="role">
+                        <option value="visitor" style="background:#000;">Property Seeker</option>
+                        <option value="agent" style="background:#000;">Real Estate Agent</option>
+                    </select>
+                    <label>I want to be a:</label>
+                </div>
+
+                <button type="submit" class="glow-btn">Initialize Account</button>
+
+                <p style="text-align: center; margin-top: 2rem; color: #666; font-size: 0.9rem;">
+                    Already Initialized? <a href="login.html"
+                        style="color: #fff; text-decoration: none; border-bottom: 1px solid #fff;">Login System</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // --- Particle Background (Purple Variation) ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        const particleCount = 80;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                this.color = `rgba(188, 19, 254, ${Math.random() * 0.5})`; // Purple
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        ctx.strokeStyle = `rgba(188, 19, 254, ${0.1 - dist / 1200})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            init();
+        });
+
+        // --- Tilt ---
+        const card = document.getElementById('tilt-card');
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 30;
+            const y = (window.innerHeight / 2 - e.pageY) / 30;
+            card.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+
+        // --- Submit Animation ---
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'Initializing...';
+            btn.style.opacity = '0.7';
+            await app.handleRegister(e);
+            btn.innerText = originalText;
+            btn.style.opacity = '1';
+        });
+    </script>
+</body>
+
+</html>

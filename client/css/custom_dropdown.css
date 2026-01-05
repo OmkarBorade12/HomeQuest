@@ -1,0 +1,83 @@
+/* --- Futuristic Custom Dropdown --- */
+.custom-dropdown {
+    position: relative;
+    width: 200px;
+    z-index: 100;
+}
+
+.dropdown-trigger {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 20px;
+    border-radius: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s;
+    user-select: none;
+}
+
+.dropdown-trigger:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+}
+
+.dropdown-trigger.active {
+    border-color: var(--accent-color);
+    background: rgba(0, 0, 0, 0.8);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.dropdown-trigger i {
+    font-size: 0.8rem;
+    color: var(--accent-color);
+    transition: transform 0.3s;
+}
+
+.dropdown-trigger.active i {
+    transform: rotate(180deg);
+}
+
+.dropdown-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(10, 10, 20, 0.95);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--accent-color);
+    border-top: none;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.dropdown-options.show {
+    max-height: 300px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dropdown-option {
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dropdown-option:hover {
+    background: rgba(0, 242, 255, 0.1);
+    color: var(--accent-color);
+    padding-left: 25px;
+    /* Slide effect */
+}
+
+/* Ensure overlay if needed, or stick to this self-contained style */

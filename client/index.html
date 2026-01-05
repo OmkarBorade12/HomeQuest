@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeQuest | The Future of Living</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/custom_dropdown.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+
+<body>
+    <nav id="navbar">
+        <div class="logo">
+            <i class="fas fa-drafting-compass" style="color: var(--secondary-color); font-size: 1.2em;"></i>
+            <i class="fas fa-city" style="color: var(--accent-color);"></i>
+            HomeQuest
+        </div>
+        <div class="hamburger" id="hamburger-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="nav-links">
+            <a href="#home"><i class="fas fa-home"></i> Home</a>
+            <a href="#properties"><i class="fas fa-building"></i> Listings</a>
+            <a href="#experience"><i class="fas fa-vr-cardboard"></i> Experience</a>
+            <a href="#contact"><i class="fas fa-envelope-open-text"></i> Contact Us</a>
+            <div id="auth-links">
+                <a href="login.html" class="btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="register.html" class="btn primary"><i class="fas fa-rocket"></i> Get Started</a>
+            </div>
+            <div id="user-menu" style="display: none;">
+                <a href="dashboard.html" class="btn"><i class="fas fa-user-astronaut"></i> Dashboard</a>
+                <button id="logout-btn" class="btn" style="border:none;"><i class="fas fa-power-off"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1 id="hero-title" class="animate-slide-drop delay-100">Welcome to the<br> <span
+                    style="color: var(--accent-color);">Future</span> of Living
+            </h1>
+            <p class="animate-slide-drop delay-200">Immersive. Intelligent. Seamless. Discover properties with AI-driven
+                insights and VR tours.</p>
+
+            <form id="search-form" class="search-container glass animate-slide-drop delay-300">
+                <i class="fas fa-search" style="align-self: center; color: var(--accent-color); margin-left: 10px;"></i>
+                <input type="text" id="search-input" placeholder="Search location, style, or feature...">
+                <div class="custom-dropdown" id="custom-type-dropdown">
+                    <div class="dropdown-trigger">
+                        <span id="dropdown-text">Property Type</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-options">
+                        <div class="dropdown-option" data-value="all">All Types</div>
+                        <div class="dropdown-option" data-value="apartment">Cyber Apartment</div>
+                        <div class="dropdown-option" data-value="house">Modern House</div>
+                        <div class="dropdown-option" data-value="villa">Luxury Villa</div>
+                        <div class="dropdown-option" data-value="penthouse">Neon Penthouse</div>
+                    </div>
+                    <input type="hidden" id="type-select" value="all">
+                </div>
+                <button type="submit" class="btn primary">Explore</button>
+            </form>
+        </div>
+    </header>
+
+    <section id="properties" class="section">
+        <div style="display: flex; justify-content: space-between; align-items: end; margin-bottom: 3rem;">
+            <div>
+                <h4 style="color: var(--accent-color); text-transform: uppercase; letter-spacing: 2px;">Curated Listings
+                </h4>
+                <h2 style="font-size: 3rem; line-height: 1;">Architectural<br>Masterpieces</h2>
+            </div>
+            <button class="btn">View All <i class="fas fa-arrow-right"></i></button>
+        </div>
+
+        <div id="properties-grid" class="grid">
+            <!-- Properties injected by JS -->
+        </div>
+    </section>
+
+    <section id="experience" class="section" style="background: rgba(0,0,0,0.2);">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 4rem;">The HomeQuest Experience</h2>
+        <div class="grid">
+            <div class="card glass animate-slide-drop delay-100" style="text-align: center; padding: 3rem;">
+                <i class="fas fa-vr-cardboard"
+                    style="font-size: 3rem; color: var(--accent-color); margin-bottom: 1rem;"></i>
+                <h3>Immersive 360° Views</h3>
+                <p style="color: grey; margin-top: 10px;">Step inside any property from the comfort of your home.</p>
+            </div>
+            <div class="card glass animate-slide-drop delay-200" style="text-align: center; padding: 3rem;">
+                <i class="fas fa-robot"
+                    style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 1rem;"></i>
+                <h3>Virtual Assistant</h3>
+                <p style="color: grey; margin-top: 10px;">Get real-time answers and market analysis instantly.</p>
+            </div>
+            <div class="card glass animate-slide-drop delay-300" style="text-align: center; padding: 3rem;">
+                <i class="fas fa-shield-alt" style="font-size: 3rem; color: #fff; margin-bottom: 1rem;"></i>
+                <h3>Blockchain Security</h3>
+                <p style="color: grey; margin-top: 10px;">Smart contracts ensure transparent and secure transactions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button id="chat-toggle" class="chat-btn"><i class="fas fa-comment-dots"></i></button>
+        <div id="chat-window" class="chat-window glass">
+            <div class="chat-header">
+                HomeQuest Automated Support
+                <span style="float: right; cursor: pointer;" onclick="app.toggleChat()">&times;</span>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <div class="msg bot"><span><i class="fas fa-robot"></i></span> Hello! I am the HomeQuest Automated
+                    Support System. How can I assist you today?
+                </div>
+            </div>
+            <form id="chat-form" class="chat-input">
+                <input type="text" id="chat-input-field" placeholder="Type a message..." autocomplete="off">
+                <button type="submit"
+                    style="background:none; border:none; color: var(--accent-color); cursor: pointer;"><i
+                        class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Virtual Tour Modal (Hidden) -->
+    <div id="vr-modal"
+        style="display:none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.9); z-index: 3000; align-items: center; justify-content: center; flex-direction: column;">
+        <h2 style="margin-bottom: 20px;">360° View: <span id="vr-title" style="color: var(--accent-color);"></span>
+        </h2>
+        <div
+            style="width: 80%; height: 60%; background: #333; overflow: hidden; border-radius: 20px; border: 2px solid var(--accent-color); position: relative;">
+            <img id="vr-image" src=""
+                style="width: 100%; height: 100%; object-fit: cover; animation: panImage 20s infinite alternate linear;">
+            <div
+                style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.7); padding: 10px 20px; border-radius: 30px;">
+                <i class="fas fa-arrows-alt-h"></i> 360° Pan Mode
+            </div>
+        </div>
+        <button onclick="document.getElementById('vr-modal').style.display='none'" class="btn"
+            style="margin-top: 20px;">Close Viewer</button>
+        <style>
+            @keyframes panImage {
+                0% {
+                    object-position: 0% 50%;
+                }
+
+                100% {
+                    object-position: 100% 50%;
+                }
+            }
+        </style>
+    </div>
+
+    <section id="contact" class="section animate-on-scroll">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 2rem;">Get In Touch</h2>
+        <div class="contact-form-container glass">
+            <form id="contact-form">
+                <div class="contact-input-group">
+                    <label>Name</label>
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="contact-input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="email@example.com" required>
+                </div>
+                <div class="contact-input-group">
+                    <label>Message</label>
+                    <textarea placeholder="How can we help you?" required></textarea>
+                </div>
+                <button type="submit" class="btn primary" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Map Modal -->
+    <div id="map-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-content glass"
+            style="width: 80%; height: 80%; padding:0; overflow:hidden; position:relative;">
+            <div style="position:absolute; top:20px; right:20px; z-index:1000;">
+                <button onclick="app.closeMap()" class="btn"
+                    style="background: rgba(0,0,0,0.8); backdrop-filter:blur(5px);"><i class="fas fa-times"></i> Close
+                    Map</button>
+            </div>
+            <div id="leaflet-map" style="width: 100%; height: 100%;"></div>
+        </div>
+    </div>
+
+    <footer class="animate-on-scroll"
+        style="padding: 2rem 5%; text-align: center; color: grey; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4rem;">
+        <p>&copy; 2030 HomeQuest. Built for the Future.</p>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            app.loadProperties();
+            app.checkAuth();
+            app.initScrollAnimations();
+
+            // Vanilla Tilt Init
+            document.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('mousemove', app.handleTilt);
+                card.addEventListener('mouseleave', app.resetTilt);
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>HomeQuest - Premium Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Dashboard Specific Inline to override main layout */
+        body {
+            display: flex;
+            overflow: hidden;
+            /* Prevent body scroll, let content scroll */
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: rgba(10, 10, 15, 0.95);
+            border-right: 1px solid var(--glass-border);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+
+        .sidebar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            flex: 1;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--accent-color);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 2rem 3rem;
+            background: radial-gradient(circle at top right, rgba(123, 44, 191, 0.1), transparent 40%);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* Stat Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .stat-info h3 {
+            font-size: 2rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-info p {
+            color: var(--text-muted);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #fff;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        th {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            text-transform: capitalize;
+        }
+
+        .status-pending {
+            background: rgba(255, 166, 0, 0.2);
+            color: orange;
+        }
+
+        .status-confirmed,
+        .status-accepted {
+            background: rgba(0, 255, 0, 0.2);
+            color: #0f0;
+        }
+
+        .status-rejected {
+            background: rgba(255, 0, 0, 0.2);
+            color: #f00;
+        }
+
+        /* Tabs */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-drafting-compass" style="color: var(--secondary-color);"></i>
+            <i class="fas fa-city" style="color: var(--accent-color);"></i>
+            HomeQuest
+        </div>
+        <ul class="sidebar-menu">
+            <li id="menu-overview"><a href="#" class="nav-item active" data-tab="overview"><i
+                        class="fas fa-chart-pie"></i> Overview</a>
+            </li>
+            <li id="menu-users" style="display: none;"><a href="#" class="nav-item" data-tab="users"><i
+                        class="fas fa-users-cog"></i> User Management</a></li>
+            <li id="menu-listings"><a href="#" class="nav-item" data-tab="listings"><i class="fas fa-building"></i> My
+                    Listings</a></li>
+            <li id="menu-visits"><a href="#" class="nav-item" data-tab="visits"><i class="fas fa-calendar-check"></i>
+                    Visits & Leads</a></li>
+            <li><a href="index.html"><i class="fas fa-arrow-left"></i> Back to Site</a></li>
+            <li style="margin-top: auto;"><a href="#" id="dash-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="header">
+            <button id="dash-mobile-toggle" class="btn" style="display:none; margin-right: 15px;"><i
+                    class="fas fa-columns"></i></button>
+            <div>
+                <h2 id="page-title">Dashboard</h2>
+                <p style="color: var(--text-muted);">Welcome back, <span id="user-name">User</span></p>
+            </div>
+
+            <!-- New Search Bar -->
+            <div class="search-bar-dashboard">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search analytics, listings...">
+            </div>
+
+            <div class="user-profile">
+                <!-- Notification Bell -->
+                <div style="position: relative;">
+                    <i class="fas fa-bell notification-icon" onclick="app.toggleNotifications()">
+                        <span class="notification-dot"></span>
+                    </i>
+                    <!-- Notification Dropdown -->
+                    <div id="notification-dropdown" class="notification-dropdown">
+                        <div class="notif-header">
+                            Notifications
+                            <small onclick="app.markNotificationsRead();" style="cursor: pointer;">Mark all read</small>
+                        </div>
+                        <div class="notif-list">
+                            <div class="notif-item">
+                                <div class="notif-icon"><i class="fas fa-bolt"></i></div>
+                                <div class="notif-content">
+                                    <h4>New Lead Detected</h4>
+                                    <p>AI matched a buyer for "Cyber Villa"</p>
+                                </div>
+                            </div>
+                            <div class="notif-item">
+                                <div class="notif-icon"
+                                    style="color: var(--secondary-color); background: rgba(188, 19, 254, 0.2);"><i
+                                        class="fas fa-chart-line"></i></div>
+                                <div class="notif-content">
+                                    <h4>Market Spike</h4>
+                                    <p>Property values up 2.4% in Sector 7</p>
+                                </div>
+                            </div>
+                            <div class="notif-item">
+                                <div class="notif-icon"><i class="fas fa-user-check"></i></div>
+                                <div class="notif-content">
+                                    <h4>Visit Confirmed</h4>
+                                    <p>John Doe at 4:00 PM Tomorrow</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <span id="role-badge" class="badge">User</span>
+                <div class="avatar" id="user-avatar">U</div>
+            </div>
+        </header>
+
+        <!-- TAB: OVERVIEW -->
+        <div id="overview" class="tab-content active">
+
+            <!-- Quick Actions -->
+            <h3 style="margin-bottom: 1rem;"><i class="fas fa-bolt" style="color: var(--accent-color);"></i> Quick
+                Actions</h3>
+            <div class="quick-actions-grid">
+                <div id="qa-add-listing" class="action-card animate-slide-drop delay-100"
+                    onclick="document.getElementById('add-prop-modal').style.display='flex'">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Add Listing</span>
+                </div>
+                <div class="action-card animate-slide-drop delay-200" onclick="app.generateReport()">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <span>Generate Report</span>
+                </div>
+                <!-- Removed Invite User -->
+                <div class="action-card animate-slide-drop delay-300" onclick="app.openSettings()">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <h3 style="margin-bottom: 1rem;"><i class="fas fa-chart-line" style="color: #00ff88;"></i> Live Overview
+            </h3>
+            <div class="stats-grid">
+                <div class="stat-card glass animate-slide-drop delay-200">
+                    <div class="stat-icon" style="box-shadow: 0 0 15px rgba(0,242,255,0.3);"><i class="fas fa-city"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="stat-properties" class="stat-value">0</h3>
+                        <p>Total Properties</p>
+                        <div class="trend-indicator trend-up">
+                            <i class="fas fa-arrow-up"></i> 12% vs last month
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card glass animate-slide-drop delay-300">
+                    <div class="stat-icon"
+                        style="box-shadow: 0 0 15px rgba(188, 19, 254, 0.3); color: var(--secondary-color);"><i
+                            class="fas fa-hourglass-half"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-visits" class="stat-value">0</h3>
+                        <p>Pending Visits</p>
+                        <div class="trend-indicator trend-down">
+                            <i class="fas fa-arrow-down"></i> 5% vs last week
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card glass animate-slide-drop delay-400">
+                    <div class="stat-icon" style="box-shadow: 0 0 15px rgba(0, 255, 136, 0.3); color: #00ff88;"><i
+                            class="fas fa-satellite-dish"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-leads" class="stat-value">0</h3>
+                        <p>Active Leads</p>
+                        <div class="trend-indicator trend-up">
+                            <i class="fas fa-arrow-up"></i> 8% new today
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Futurist Analytics Chart -->
+        <div class="glass animate-slide-drop delay-500" style="margin-top: 2rem; padding: 1.5rem;">
+            <h3 style="margin-bottom: 1rem;"><i class="fas fa-globe" style="color: var(--secondary-color);"></i> Market
+                Trends & Analysis</h3>
+            <div
+                style="height: 200px; width: 100%; position: relative; background: rgba(0,0,0,0.3); border-radius: 10px; overflow: hidden;">
+                <canvas id="analytics-chart" style="width: 100%; height: 100%;"></canvas>
+                <div
+                    style="position: absolute; bottom: 10px; left: 10px; font-size: 0.8rem; color: var(--accent-color);">
+                    Live Data Feed</div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="glass animate-slide-drop delay-500" style="padding: 2rem; margin-top: 2rem;">
+            <h3 style="margin-bottom: 1.5rem;">Recent Visits</h3>
+            <table id="recent-visits-table">
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Visitor</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Injected JS -->
+                </tbody>
+            </table>
+        </div>
+        </div>
+
+        <!-- TAB: USER MANAGEMENT (Admin Only) -->
+        <div id="users" class="tab-content">
+            <h3 style="margin-bottom: 1.5rem;">Platform Users</h3>
+            <div class="glass" style="padding: 1rem;">
+                <table id="all-users-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Users Injected JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB: LISTINGS (Agent/Admin Only) -->
+        <div id="listings" class="tab-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3>My Property Listings</h3>
+                <button id="btn-add-listing" onclick="document.getElementById('add-prop-modal').style.display='flex'"
+                    class="btn primary"><i class="fas fa-plus"></i> Add New</button>
+            </div>
+
+            <div id="dashboard-listings-grid" class="grid"
+                style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+                <!-- Listings Injected -->
+            </div>
+        </div>
+
+        <!-- TAB: VISITS -->
+        <div id="visits" class="tab-content">
+            <h3 style="margin-bottom: 1.5rem;">Scheduled Visits</h3>
+
+            <!-- Admin/Agent View (Table) -->
+            <div id="visits-table-container" class="glass" style="padding: 1rem;">
+                <table id="all-visits-table">
+                    <thead>
+                        <tr>
+                            <th>Property</th>
+                            <th>Client Name</th>
+                            <th>Date & Time</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Visits Injected -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Visitor View (Stunning Grid) -->
+            <div id="visits-grid" class="grid"
+                style="display:none; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+                <!-- Visits Cards Injected -->
+            </div>
+        </div>
+        </div>
+
+    </main>
+
+    <!-- Modal: Add Property -->
+    <div id="add-prop-modal"
+        style="display:none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center;">
+        <div class="glass" style="width: 500px; padding: 2rem; position: relative;">
+            <span onclick="document.getElementById('add-prop-modal').style.display='none'"
+                style="position: absolute; top: 15px; right: 20px; cursor: pointer; font-size: 1.5rem;">&times;</span>
+            <h2 style="margin-bottom: 1.5rem;">Add New Property</h2>
+            <form id="dash-add-prop-form" style="display: flex; flex-direction: column; gap: 1rem;">
+                <input type="text" id="d-title" placeholder="Property Title" class="form-group input"
+                    style="background: rgba(255,255,255,0.1); padding: 10px; border:1px solid #444; color: white;"
+                    required>
+                <div style="display: flex; gap: 10px;">
+                    <input type="number" id="d-price" placeholder="Price ($)"
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border:1px solid #444; color: white; flex:1;"
+                        required>
+                    <select id="d-type"
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border:1px solid #444; color: white; flex:1;">
+                        <option value="apartment">Apartment</option>
+                        <option value="house">House</option>
+                        <option value="villa">Villa</option>
+                    </select>
+                </div>
+                <input type="text" id="d-location" placeholder="Location"
+                    style="background: rgba(255,255,255,0.1); padding: 10px; border:1px solid #444; color: white;"
+                    required>
+                <input type="text" id="d-image" placeholder="Image URL (Unsplash, etc.)"
+                    style="background: rgba(255,255,255,0.1); padding: 10px; border:1px solid #444; color: white;">
+
+                <div style="display: flex; gap: 10px;">
+                    <input type="number" id="d-beds" placeholder="Beds"
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border:1px solid #444; color: white; flex:1; min-width: 0;">
+                    <input type="number" id="d-baths" placeholder="Baths"
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border:1px solid #444; color: white; flex:1; min-width: 0;">
+                    <input type="number" id="d-area" placeholder="Sqft"
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border:1px solid #444; color: white; flex:1; min-width: 0;">
+                </div>
+
+                <textarea id="d-desc" placeholder="Description"
+                    style="background: rgba(255,255,255,0.1); padding: 10px; border:1px solid #444; color: white; height: 80px;"></textarea>
+                <button type="submit" class="btn primary">Publish Listing</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js?v=2"></script>
+    <script>
+        // Inline Dashboard Init
+        document.addEventListener('DOMContentLoaded', () => {
+            app.initDashboard();
+        });
+    </script>
+</body>
+
+</html>

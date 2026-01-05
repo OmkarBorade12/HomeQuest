@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - HomeQuest</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Immersive Auth Styles */
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            background: #020205;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Interactive Particle Background */
+        #bg-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* 3D Glass Card */
+        .login-card-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 900px;
+            height: 550px;
+            display: flex;
+            border-radius: 20px;
+            background: rgba(20, 20, 25, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+            transition: transform 0.1s;
+        }
+
+        /* Left Side: Visual with Ken Burns Effect */
+        .login-visual {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            border-top-left-radius: 20px;
+            border-bottom-left-radius: 20px;
+        }
+
+        .login-bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?q=80&w=1000&auto=format&fit=crop') center/cover;
+            animation: kenBurns 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes kenBurns {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.15);
+            }
+        }
+
+        .visual-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            z-index: 2;
+        }
+
+        .visual-content {
+            position: absolute;
+            bottom: 3rem;
+            left: 3rem;
+            z-index: 3;
+            color: white;
+            transform: translateZ(20px);
+            /* Parallax pop */
+        }
+
+        .visual-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Outfit', sans-serif;
+            text-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .visual-content p {
+            font-size: 1rem;
+            opacity: 0.8;
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        /* Right Side: Form */
+        .login-form-side {
+            flex: 1;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.01);
+            border-top-right-radius: 20px;
+            border-bottom-right-radius: 20px;
+            transform: translateZ(30px);
+        }
+
+        h2.form-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(90deg, #fff, var(--accent-color));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Advanced Inputs */
+        .input-box {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 10px 0;
+            font-size: 1rem;
+            color: #fff;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #555;
+            outline: none;
+            transition: 0.5s;
+        }
+
+        .input-box label {
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 10px 0;
+            font-size: 1rem;
+            color: #888;
+            pointer-events: none;
+            transition: 0.5s;
+        }
+
+        .input-box input:focus~label,
+        .input-box input:valid~label {
+            top: -20px;
+            left: 0;
+            color: var(--accent-color);
+            font-size: 0.8rem;
+        }
+
+        .input-box input:focus,
+        .input-box input:valid {
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        /* Neon Button */
+        .glow-btn {
+            position: relative;
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-color);
+            color: #000;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: 0.5s;
+            box-shadow: 0 0 10px var(--accent-color);
+            margin-top: 1rem;
+        }
+
+        .glow-btn:hover {
+            box-shadow: 0 0 50px var(--accent-color);
+            transform: scale(1.02);
+        }
+
+        .glow-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .glow-btn:hover::before {
+            left: 100%;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 20;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #fff;
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Exploration</a>
+
+    <div class="login-card-wrapper animate-slide-drop" id="tilt-card">
+        <div class="login-visual">
+            <div class="login-bg-img"></div>
+            <div class="visual-overlay"></div>
+            <div class="visual-content">
+                <h2>Welcome Back</h2>
+                <p>Your portal to the future of real estate awaits. Monitor metrics and manage listings in real-time.
+                </p>
+            </div>
+        </div>
+
+        <div class="login-form-side">
+            <form id="login-form">
+                <h2 class="form-title">Login</h2>
+                <div id="error-msg" style="color: #ff4d4d; margin-bottom: 1rem; font-size: 0.9rem;"></div>
+
+                <div class="input-box">
+                    <input type="email" id="email" required>
+                    <label>Email ID</label>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" id="password" required>
+                    <label>Password</label>
+                </div>
+
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; font-size: 0.85rem; color: #666;">
+                    <label style="display: flex; gap: 5px; align-items: center; cursor: pointer;"><input
+                            type="checkbox"> Remember me</label>
+                    <a href="#" style="color: var(--accent-color); transition: 0.3s;">Recovery?</a>
+                </div>
+
+                <button type="submit" class="glow-btn">Authenticate</button>
+
+                <p style="text-align: center; margin-top: 2rem; color: #666; font-size: 0.9rem;">
+                    Access Required? <a href="register.html"
+                        style="color: #fff; text-decoration: none; border-bottom: 1px solid #fff;">Request Access</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // --- 1. Interactive Particle Background ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        const particleCount = 100;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = `rgba(0, 242, 255, ${Math.random() * 0.5})`;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                // Connect particles close to mouse or each other (optional simplistic web)
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 100) {
+                        ctx.strokeStyle = `rgba(0, 242, 255, ${0.1 - dist / 1000})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            initParticles();
+        });
+
+
+        // --- 2. 3D Tilt Logic ---
+        const card = document.getElementById('tilt-card');
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 25;
+            const y = (window.innerHeight / 2 - e.pageY) / 25;
+            card.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+
+
+        // --- 3. Form Handling ---
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'Verifying Credentials...';
+            btn.style.opacity = '0.8';
+            await app.handleLogin(e);
+            btn.innerText = originalText;
+            btn.style.opacity = '1';
+        });
+    </script>
+</body>
+
+</html>
